@@ -1,0 +1,7 @@
+.backup/
+.agents/
+.gemini/
+FileList.csv
+*.pyc
+__pycache__/
+*.log

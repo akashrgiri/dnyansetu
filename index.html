@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dnyansetu - Home</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts: Playfair Display (Headings), Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'uni-red': '#9b302e',
+                        'uni-maroon': '#9b302e',       /* Primary: University Red */
+                        'warm-gold': '#c5a059',     /* Accent: Warm Gold */
+                        'off-white': '#fafafa',     /* Background: Off-White */
+                        'cream': '#fdfaf5',         /* Subtle Table highlight */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        devanagari: ['Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(155, 48, 46, 0.15)',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for Interactions */
+        .dropdown-mega-parent:hover .mega-menu-container {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0) translateX(-50%);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #c5a059;
+            /* Warm Gold */
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Staggered Animation for Dropdown Items */
+        .mega-menu-container.show-stagger li {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+
+<body class="bg-off-white flex flex-col min-h-screen font-sans text-gray-800 selection:bg-uni-red selection:text-white">
+
+    <!-- Smart Floating Header -->
+    <header id="main-header"
+        class="fixed top-0 w-full z-50 transition-all duration-500 bg-white/80 backdrop-blur-md shadow-sm">
+
+        <!-- Scroll Progress Bar -->
+        <div class="absolute bottom-0 left-0 h-[3px] bg-warm-gold w-0 transition-all duration-100 ease-linear z-[60]"
+            id="progressBar"></div>
+
+        <!-- Top Row: Branding & Mobile Toggle -->
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between md:justify-start md:gap-12">
+            <!-- Branding -->
+            <div class="flex items-center gap-5 group cursor-pointer">
+                <div
+                    class="bg-white p-2 rounded-xl shadow-sm border border-gray-100 transition-transform duration-300 group-hover:scale-105">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/87/MIT_World_Peace_University_Logo.png/220px-MIT_World_Peace_University_Logo.png"
+                        alt="MIT WPU Logo" id="header-logo" class="h-14 w-auto object-contain">
+                </div>
+                <div class="flex flex-col justify-center">
+                    <span class="font-devanagari text-uni-red text-2xl font-bold leading-none mb-1 tracking-wide"
+                        id="header-marathi">ज्ञानसेतु</span>
+                    <span
+                        class="font-sans text-xs font-bold uppercase tracking-[0.15em] text-gray-800 group-hover:text-uni-red transition-colors duration-300"
+                        id="header-english">School of Business</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-8 mr-6">
+                <a href="index.html"
+                    class="nav-link relative text-sm font-semibold uppercase tracking-widest text-gray-700 hover:text-uni-red transition-colors duration-300">
+                    Home
+                </a>
+
+                <!-- Mega Menu Parent -->
+                <div class="relative group dropdown-mega-parent flex flex-col items-center">
+                    <a href="bba.html"
+                        class="flex items-center gap-1 text-sm font-semibold uppercase tracking-widest text-gray-700 hover:text-uni-red transition-colors duration-300 py-1">
+                        Syllabus
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180 text-warm-gold"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </a>
+                    <div
+                        class="mega-menu-container opacity-0 invisible absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5rem)] w-[700px] bg-white/95 backdrop-blur-xl shadow-glass rounded-2xl border border-white/50 transform translate-y-4 transition-all duration-300 ease-out z-50 p-8 grid grid-cols-2 gap-12 before:content-[''] before:absolute before:-top-3 before:left-1/2 before:-translate-x-1/2 before:w-6 before:h-6 before:bg-white/95 before:border-t before:border-l before:border-white/50 before:rotate-45 show-stagger">
+                        <div class="mega-column">
+                            <h3
+                                class="font-serif text-uni-red font-bold text-xl mb-6 border-b-2 border-warm-gold/20 pb-2 flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-warm-gold"></span> Undergraduate
+                            </h3>
+                            <ul class="space-y-2 max-h-[300px] overflow-y-auto overflow-x-hidden pr-2">
+                                <li class="opacity-0"><a href="bba.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA</a>
+                                </li>
+                                <li class="opacity-0"><a href="bba_ba.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                        BA</a>
+                                </li>
+                                <li class="opacity-0"><a href="bba_bfi.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                        BFI</a>
+                                </li>
+                                <li class="opacity-0"><a href="bba_dm.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                        DM</a>
+                                </li>
+                                <li class="opacity-0"><a href="bba_geb.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                        GEB</a>
+                                </li>
+                                <li class="opacity-0"><a href="bba_gmem.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                        GMEM</a>
+                                </li>
+                                <li class="opacity-0"><a href="bba_hr.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                        HR</a>
+                                </li>
+                                <li class="opacity-0"><a href="bba_ib.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                        IB</a>
+                                </li>
+                                <li class="opacity-0"><a href="bba_sm.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                        SM</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mega-column">
+                            <h3
+                                class="font-serif text-uni-red font-bold text-xl mb-6 border-b-2 border-warm-gold/20 pb-2 flex items-center gap-3">
+                                <span class="w-2 h-2 rounded-full bg-warm-gold"></span> Postgraduate
+                            </h3>
+                            <ul class="space-y-2 max-h-[300px] overflow-y-auto overflow-x-hidden pr-2">
+                                <li class="opacity-0"><a href="mba_abm.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        ABM</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_ba.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        BA</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_bfs.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        BFS</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_dm.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        DM</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_fin.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        FIN</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_hrm.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        HRM</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_hhm.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        HHM</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_ib.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        IB</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_mkt.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        MKT</a>
+                                </li>
+                                <li class="opacity-0"><a href="mba_oscm.html"
+                                        class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                        OSCM</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+
+
+            <!-- Global Search Bar -->
+            <div class="relative search-container group ml-4 md:ml-6 z-50">
+                <div
+                    class="flex items-center bg-gray-100/80 backdrop-blur-sm border border-gray-200 rounded-xl px-3 py-2 transition-all duration-300 w-[150px] md:w-[200px] focus-within:w-[180px] md:focus-within:w-[300px] focus-within:bg-white focus-within:shadow-xl focus-within:border-warm-gold/60">
+                    <svg class="w-4 h-4 text-gray-500 group-focus-within:text-uni-maroon transition-colors" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search..."
+                        class="bg-transparent border-none outline-none text-sm ml-2 w-full text-gray-700 placeholder-gray-400 font-medium caret-uni-maroon focus:ring-0">
+                    <button id="searchClear" class="hidden text-gray-400 hover:text-uni-red transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Results Dropdown -->
+                <div id="searchResults"
+                    class="absolute top-full right-0 mt-3 w-[300px] md:w-[360px] bg-white/95 backdrop-blur-xl rounded-xl shadow-2xl border border-white/40 overflow-hidden hidden transform origin-top-right transition-all duration-200 z-50 max-h-[60vh] overflow-y-auto ring-1 ring-black/5">
+                    <!-- Results injected by JS -->
+                </div>
+            </div>
+
+
+            <!-- Mobile Menu Button -->
+            <button
+                class="md:hidden text-uni-red hover:bg-uni-red/10 p-2 rounded-full transition-colors focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+    </header>
+
+    <div class="h-40"></div> <!-- Spacer for fixed header -->
+
+    <main class="flex-grow flex items-center justify-center min-h-[60vh] text-center px-4">
+        <!-- Content placeholder maintained blank as requested previously, but styled slightly to not look broken -->
+        <div class="opacity-0 animate-[fadeIn_1s_ease-out_forwards_0.5s]">
+            <p class="text-gray-400 text-sm font-medium tracking-widest uppercase">Select a Program from the Syllabus
+                Menu</p>
+        </div>
+    </main>
+
+    <!-- Footer (Updated with Branding) -->
+    <footer class="bg-uni-red text-white py-12 relative overflow-hidden">
+        <!-- Background Pattern (Optional Touch) -->
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col items-center gap-8">
+
+                <!-- Branding Section -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <!-- Text Branding -->
+                    <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                        <span
+                            class="font-devanagari text-4xl font-bold leading-tight mb-1 tracking-wide text-white drop-shadow-sm">ज्ञानसेतु</span>
+                        <span class="font-sans text-xs font-bold uppercase tracking-[0.25em] text-warm-gold/90">School
+                            of Business</span>
+                    </div>
+
+                    <!-- Vertical Divider (Desktop) -->
+                    <div class="hidden md:block w-px h-12 bg-white/20"></div>
+
+                    <!-- Logo -->
+                    <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm border border-white/10 shadow-lg">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/87/MIT_World_Peace_University_Logo.png/220px-MIT_World_Peace_University_Logo.png"
+                            class="h-16 w-auto brightness-0 invert drop-shadow-lg" alt="MIT-WPU Logo">
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="w-full max-w-2xl border-t border-white/10 pt-6 mt-2 text-center">
+                    <p class="text-xs opacity-60 font-medium tracking-widest uppercase">&copy; 2026 MIT World Peace
+                        University <span class="mx-2 text-warm-gold">•</span> Education for Peace</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- Smart Header Logic ---
+        const header = document.getElementById("main-header");
+        const headerLogo = document.getElementById("header-logo");
+        const progressBar = document.getElementById("progressBar");
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+            // 1. Progress Bar
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = `${scrollPercent}%`;
+
+            // 2. Sticky Header Transformation
+            if (scrollTop > 20) {
+                // Glassmorphic Sticky State
+                header.classList.add("bg-white/90", "backdrop-blur-md", "shadow-sm", "py-2");
+                header.classList.remove("py-6", "border-transparent");
+
+                // Adjust text colors if needed (Assuming dark text primarily, so we keep it)
+                // Logo Shrink
+                headerLogo.classList.replace("h-14", "h-10");
+            } else {
+                // Initial Transparent/Spacious State
+                header.classList.remove("bg-white/90", "backdrop-blur-md", "shadow-sm", "py-2");
+                header.classList.add("py-6", "border-transparent");
+
+                // Logo Restore
+                headerLogo.classList.replace("h-10", "h-14");
+            }
+        });
+    </script>
+    <script src="search.js"></script>
+</body>
+
+</html>

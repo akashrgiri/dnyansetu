@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBA HR - Syllabus</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'uni-red': '#9b302e',
+                        'uni-maroon': '#9b302e',
+                        'warm-gold': '#c5a059',
+                        'off-white': '#fafafa',
+                        'cream': '#fffaf0', // Very pale cream for hover
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        devanagari: ['Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #9b302e 0%, #d48a88 60%, #fdf2f2 100%)',
+                        'table-header': 'linear-gradient(90deg, #9b302e, #7a2221)',
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(155, 48, 46, 0.15)',
+                        'card': '0 4px 20px rgba(0,0,0,0.05)',
+                    },
+                    animation: {
+                        'hero-enter': 'heroEnter 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                    },
+                    keyframes: {
+                        heroEnter: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for Interactions */
+        .dropdown-mega-parent:hover .mega-menu-container {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0) translateX(-50%);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #c5a059;
+            /* Warm Gold */
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Staggered Animation for Dropdown Items */
+        .mega-menu-container.show-stagger li {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .mega-menu-container.show-stagger li:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-off-white flex flex-col min-h-screen font-sans text-gray-800 selection:bg-uni-red selection:text-white">
+
+    <!-- Smart Floating Header (Consistent with Index) -->
+    <!-- Smart Floating Header (Consistent with Index) -->
+    <header id="main-header"
+        class="fixed top-0 w-full z-50 transition-all duration-500 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="absolute bottom-0 left-0 h-[3px] bg-warm-gold w-0 transition-all duration-100 ease-linear z-[60]"
+            id="progressBar"></div>
+
+        <!-- Top Row: Branding & Mobile Toggle -->
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between md:justify-start md:gap-12">
+            <div class="flex items-center gap-5 group cursor-pointer">
+                <div
+                    class="bg-white p-2 rounded-xl shadow-sm border border-gray-100 transition-transform duration-300 group-hover:scale-105">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/87/MIT_World_Peace_University_Logo.png/220px-MIT_World_Peace_University_Logo.png"
+                        alt="MIT WPU Logo" id="header-logo" class="h-14 w-auto object-contain">
+                </div>
+                <div class="flex flex-col justify-center">
+                    <span class="font-devanagari text-uni-red text-2xl font-bold leading-none mb-1 tracking-wide"
+                        id="header-marathi">ज्ञानसेतु</span>
+                    <span
+                        class="font-sans text-xs font-bold uppercase tracking-[0.15em] text-gray-800 group-hover:text-uni-red transition-colors duration-300"
+                        id="header-english">School of Business</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-8 mr-6">
+                    <a href="index.html"
+                        class="nav-link relative text-sm font-semibold uppercase tracking-widest text-gray-700 hover:text-uni-red transition-colors duration-300">Home</a>
+                    <div class="relative group dropdown-mega-parent h-full flex items-center">
+                        <a href="#"
+                            class="nav-link relative flex items-center gap-1 text-sm font-semibold uppercase tracking-widest text-gray-700 hover:text-uni-red transition-colors duration-300">
+                            Syllabus
+                            <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180 text-warm-gold"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7">
+                                </path>
+                            </svg>
+                        </a>
+                        <div
+                            class="mega-menu-container opacity-0 invisible absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5rem)] w-[700px] bg-white/95 backdrop-blur-xl shadow-glass rounded-2xl border border-white/50 transform translate-y-4 transition-all duration-300 ease-out z-50 p-8 grid grid-cols-2 gap-12 before:content-[''] before:absolute before:-top-3 before:left-1/2 before:-translate-x-1/2 before:w-6 before:h-6 before:bg-white/95 before:border-t before:border-l before:border-white/50 before:rotate-45 show-stagger">
+                            <div class="mega-column">
+                                <h3
+                                    class="font-serif text-uni-red font-bold text-xl mb-6 border-b-2 border-warm-gold/20 pb-2 flex items-center gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-warm-gold"></span> Undergraduate
+                                </h3>
+                                <ul class="space-y-2 max-h-[300px] overflow-y-auto overflow-x-hidden pr-2">
+                                    <li class="opacity-0"><a href="bba.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="bba_ba.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                            BA</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="bba_bfi.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                            BFI</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="bba_dm.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                            DM</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="bba_geb.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                            GEB</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="bba_gmem.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                            GMEM</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="bba_hr.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                            HR</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="bba_ib.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                            IB</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="bba_sm.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">BBA
+                                            SM</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="mega-column">
+                                <h3
+                                    class="font-serif text-uni-red font-bold text-xl mb-6 border-b-2 border-warm-gold/20 pb-2 flex items-center gap-3">
+                                    <span class="w-2 h-2 rounded-full bg-warm-gold"></span> Postgraduate
+                                </h3>
+                                <ul class="space-y-2 max-h-[300px] overflow-y-auto overflow-x-hidden pr-2">
+                                    <li class="opacity-0"><a href="mba_abm.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            ABM</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_ba.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            BA</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_bfs.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            BFS</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_dm.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            DM</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_fin.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            FIN</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_hrm.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            HRM</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_hhm.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            HHM</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_ib.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            IB</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_mkt.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            MKT</a>
+                                    </li>
+                                    <li class="opacity-0"><a href="mba_oscm.html"
+                                            class="block px-4 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-uni-red/5 hover:text-uni-red hover:translate-x-1 transition-all duration-200">MBA
+                                            OSCM</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+            
+                
+                <!-- Global Search Bar -->
+                <div class="relative search-container group ml-4 md:ml-6 z-50">
+                    <div class="flex items-center bg-gray-100/80 backdrop-blur-sm border border-gray-200 rounded-xl px-3 py-2 transition-all duration-300 w-[150px] md:w-[200px] focus-within:w-[180px] md:focus-within:w-[300px] focus-within:bg-white focus-within:shadow-xl focus-within:border-warm-gold/60">
+                        <svg class="w-4 h-4 text-gray-500 group-focus-within:text-uni-maroon transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <input type="text" id="searchInput" placeholder="Search..." class="bg-transparent border-none outline-none text-sm ml-2 w-full text-gray-700 placeholder-gray-400 font-medium caret-uni-maroon focus:ring-0">
+                        <button id="searchClear" class="hidden text-gray-400 hover:text-uni-red transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Results Dropdown -->
+                    <div id="searchResults" class="absolute top-full right-0 mt-3 w-[300px] md:w-[360px] bg-white/95 backdrop-blur-xl rounded-xl shadow-2xl border border-white/40 overflow-hidden hidden transform origin-top-right transition-all duration-200 z-50 max-h-[60vh] overflow-y-auto ring-1 ring-black/5">
+                        <!-- Results injected by JS -->
+                    </div>
+                </div>
+
+
+<!-- Mobile Menu Button -->
+            <button
+                class="md:hidden text-uni-red hover:bg-uni-red/10 p-2 rounded-full transition-colors focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        </header>
+
+    <div class="h-40"></div>
+
+    <main class="main-content">
+        <!-- Immersive Hero Banner -->
+        <section class="max-w-[1400px] mx-auto px-4 mt-6 mb-16">
+            <div
+                class="hero-banner bg-hero-gradient rounded-3xl p-16 md:p-24 text-center shadow-card relative overflow-hidden transform opacity-0 animate-hero-enter flex flex-col items-center justify-center">
+
+                <!-- Decorative Circle -->
+                <div class="absolute -top-20 -right-20 w-80 h-80 bg-white/20 rounded-full blur-3xl pointer-events-none">
+                </div>
+                <div
+                    class="absolute -bottom-20 -left-10 w-60 h-60 bg-uni-red/10 rounded-full blur-3xl pointer-events-none">
+                </div>
+
+                <div class="relative z-10 w-full">
+                    <span
+                        class="inline-block py-1 px-3 rounded-full bg-white/40 border border-white/60 text-uni-red text-xs font-bold tracking-[0.2em] mb-4 shadow-sm backdrop-blur-sm">DEPARTMENT
+                        OF BUSINESS</span>
+                    <h1
+                        class="font-serif text-5xl md:text-5xl font-bold text-uni-red mb-6 leading-tight drop-shadow-sm">
+                        Bachelor of Business Administration<br /><span class="text-gray-800">(Human Resource)</span>
+                    </h1>
+                    <p class="hidden font-sans text-gray-700 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+                        Empowering future leaders with a blend of academic excellence, practical innovation, and
+                        value-based education.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Batch 2023-27 -->
+        <section class="container mx-auto px-6 mb-24 max-w-6xl">
+            <!-- Accordion Trigger -->
+            <div class="cursor-pointer group mb-6 active-accordion" onclick="toggleAccordion(this)">
+                <div
+                    class="flex items-center justify-between p-6 bg-white rounded-2xl shadow-card border border-gray-100 hover:border-uni-red/30 transition-all duration-300">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-uni-red/10 flex items-center justify-center text-uni-red group-hover:bg-uni-red group-hover:text-white transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3
+                                class="font-serif text-2xl text-gray-800 font-bold group-hover:text-uni-red transition-colors">
+                                2023 - 2027 Batch</h3>
+                        </div>
+                    </div>
+                    <span
+                        class="transform transition-transform duration-300 text-gray-400 group-hover:text-uni-red group-hover:rotate-180 rotate-180 active-accordion">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="accordion-content overflow-hidden transition-all duration-500 ease-in-out" style="max-height: 15000px; opacity: 1;">
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 mt-4 relative z-10">
+
+                    <!-- Dynamic Table Title -->
+                    <div>
+                        <div class="text-center mb-6">
+                            <h4 class="font-serif text-xl font-bold text-gray-800 drop-shadow-sm">
+                                Bachelor of Business Administration (Human Resource)
+                            </h4>
+                            <p class="text-sm text-gray-500 font-medium mt-1">
+                                (First Year) <span class="mx-2 text-warm-gold">|</span> (2023-27) <span
+                                    class="mx-2 text-warm-gold">|</span> Semester - I
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left font-sans collapsed-borders">
+                            <thead>
+                                <!-- Top Header Row -->
+                                <tr class="bg-gradient-to-r from-uni-red to-red-900 text-white uppercase text-xs tracking-wider">
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">S. No.</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">Course Code</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 w-1/4">Name of the Course</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">Type</th>
+                                    <th colspan="4" class="p-2 font-bold border-r border-white/20 text-center border-b border-white/20">Weekly Workload (Hrs)</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">Credits</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">Assessment Scheme Code</th>
+                                </tr>
+                                <!-- Sub Header Row -->
+                                <tr class="bg-uni-red text-white uppercase text-xs tracking-wider">
+                                    <th class="p-2 font-semibold border-r border-white/20 text-center">Lecture</th>
+                                    <th class="p-2 font-semibold border-r border-white/20 text-center">Tutorial</th>
+                                    <th class="p-2 font-semibold border-r border-white/20 text-center">Practical</th>
+                                    <th class="p-2 font-semibold border-r border-white/20 text-center">Project</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-700 text-sm divide-y divide-gray-100">
+                                <!-- Row 1 -->
+                                <tr tabindex="-1" id="BBA1PF01A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">1</td>
+                                    <td class="p-4 text-center font-medium">BBA1PF01A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Business Mathematics.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Business Mathematics
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 2 -->
+                                <tr tabindex="-1" id="BBA1PF02A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">2</td>
+                                    <td class="p-4 text-center font-medium">BBA1PF02A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Financial Accounting.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Financial Accounting
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 3 -->
+                                <tr tabindex="-1" id="BBA1PF03A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center font-medium">BBA1PF03A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Foundations of HRM.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Foundations of HRM
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 4 -->
+                                <tr tabindex="-1" id="BBA1PF04A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">4</td>
+                                    <td class="p-4 text-center font-medium">BBA1PF04A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Principles and Practices of Management.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Principles and Practices of Management
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 5 -->
+                                <tr tabindex="-1" id="BBA1PF05A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">5</td>
+                                    <td class="p-4 text-center font-medium">BBA1PF05A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Principles of Marketing.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Principles of Marketing
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 6 -->
+                                <tr tabindex="-1" id="WPU1UC05A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">6</td>
+                                    <td class="p-4 text-center font-medium">WPU1UC05A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Critical Thinking.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Critical Thinking
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">1</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">M</td>
+                                </tr>
+
+                                <!-- Row 7 -->
+                                <tr tabindex="-1" id="WPU1UC06A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">7</td>
+                                    <td class="p-4 text-center font-medium">WPU1UC06A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Digital Literacy.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Digital Literacy
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">1</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">M</td>
+                                </tr>
+
+                                <!-- Row 8 -->
+                                <tr tabindex="-1" id="WPU1UC02A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">8</td>
+                                    <td class="p-4 text-center font-medium">WPU1UC02A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Effective Communication.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Effective Communication
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">1</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">M</td>
+                                </tr>
+
+                                <!-- Row 9 -->
+                                <tr tabindex="-1" id="WPU1UC04A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">9</td>
+                                    <td class="p-4 text-center font-medium">WPU1UC04A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Environment and Sustainability.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Environment and Sustainability
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">1</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">M</td>
+                                </tr>
+
+                                <!-- Row 10 -->
+                                <tr tabindex="-1" id="WPU1UC01A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">10</td>
+                                    <td class="p-4 text-center font-medium">WPU1UC01A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Learning to Learn.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Learning to Learn
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">1</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">M</td>
+                                </tr>
+
+                                <!-- Row 11 -->
+                                <tr tabindex="-1" id="YOGIUC01A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">11</td>
+                                    <td class="p-4 text-center font-medium">YOGIUC01A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - I\Yoga - I.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Yoga - I
+                                            <span
+                                                class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span
+                                            class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">2</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">PJ</td>
+                                </tr>
+
+                                <!-- Total Row (Footer) -->
+                                <tr class="bg-gray-50 border-t-2 border-gray-200 font-bold text-gray-900">
+                                    <td colspan="4" class="p-4 text-right text-uni-red uppercase tracking-wider text-xs">Semester Total</td>
+                                    <td class="p-4 text-center">20</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">2</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">21</td>
+                                    <td class="p-4 text-center"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Summary Text Information -->
+                <div class="mt-4 flex flex-col gap-2 text-sm font-bold text-gray-700">
+                    <p>Weekly Teaching Hours: <span class="relative z-10">22</span></p>
+                    <p>Total Credits: <span class="relative z-10">21</span></p>
+                </div>
+
+                <!-- Sophisticated Section Divider -->
+                <div class="relative py-12 flex items-center justify-center">
+                    <!-- Subtle Line -->
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t border-uni-red/10 shadow-sm"></div>
+                    </div>
+
+                    <!-- Centered Badge -->
+                    <div class="relative flex justify-center">
+                        <span class="bg-white px-4 py-1.5 text-xs font-bold text-gray-500 uppercase tracking-widest rounded-full border border-gray-100 shadow-sm flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-warm-gold"></span>
+                            Next Semester
+                            <span class="w-1.5 h-1.5 rounded-full bg-warm-gold"></span>
+                        </span>
+                    </div>
+                </div>
+
+            
+                <!-- SEMESTER II TABLE -->
+<div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 mt-4 relative z-10">
+
+                    <!-- Dynamic Table Title -->
+                    <div>
+                        <div class="text-center mb-6">
+                            <h4 class="font-serif text-xl font-bold text-gray-800 drop-shadow-sm">
+                                Bachelor of Business Administration (Human Resource)
+                            </h4>
+                            <p class="text-sm text-gray-500 font-medium mt-1">
+                                (First Year) <span class="mx-2 text-warm-gold">|</span> (2023-27) <span
+                                    class="mx-2 text-warm-gold">|</span> Semester - II
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left font-sans collapsed-borders">
+                            <thead>
+                                <!-- Top Header Row -->
+                                <tr class="bg-gradient-to-r from-uni-red to-red-900 text-white uppercase text-xs tracking-wider">
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">S. No.</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">Course Code</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 w-1/4">Name of the Course</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">Type</th>
+                                    <th colspan="4" class="p-2 font-bold border-r border-white/20 text-center border-b border-white/20">Weekly Workload (Hrs)</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">Credits</th>
+                                    <th rowspan="2" class="p-4 font-bold border-r border-white/20 text-center">Assessment Scheme Code</th>
+                                </tr>
+                                <!-- Sub Header Row -->
+                                <tr class="bg-uni-red text-white uppercase text-xs tracking-wider">
+                                    <th class="p-2 font-semibold border-r border-white/20 text-center">Lecture</th>
+                                    <th class="p-2 font-semibold border-r border-white/20 text-center">Tutorial</th>
+                                    <th class="p-2 font-semibold border-r border-white/20 text-center">Practical</th>
+                                    <th class="p-2 font-semibold border-r border-white/20 text-center">Project</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-700 text-sm divide-y divide-gray-100">
+                                <!-- Row 1 -->
+                                <tr tabindex="-1" id="BBA1PF06A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">1</td>
+                                    <td class="p-4 text-center font-medium">BBA1PF06A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - II\Business Statistics.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Business Statistics
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 2 -->
+                                <tr tabindex="-1" id="BBA1PF07A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">2</td>
+                                    <td class="p-4 text-center font-medium">BBA1PF07A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - II\Cost and Management Accounting.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Cost and Management Accounting
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 3 -->
+                                <tr tabindex="-1" id="BBA1PF08A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center font-medium">BBA1PF08A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - II\Environmental Studies.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Environmental Studies
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 4 -->
+                                <tr tabindex="-1" id="BBAIPF09A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">4</td>
+                                    <td class="p-4 text-center font-medium">BBAIPF09A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - II\Managerial Economics.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Managerial Economics
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">PF</span></td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">3</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 5 -->
+                                <tr tabindex="-1" id="BBA1PM01A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">5</td>
+                                    <td class="p-4 text-center font-medium">BBA1PM01A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - II\Excel for Business.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Excel for Business
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">PM</span></td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">4</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">2</td>
+                                    <td class="p-4 text-center">PJ</td>
+                                </tr>
+
+                                <!-- Row 6 -->
+                                <tr tabindex="-1" id="BBA1PM02A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">6</td>
+                                    <td class="p-4 text-center font-medium">BBA1PM02A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - II\Digital Marketing.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Digital Marketing
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">PM</span></td>
+                                    <td class="p-4 text-center">2</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">2</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 7 -->
+                                <tr tabindex="-1" id="WPU1UC20A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">7</td>
+                                    <td class="p-4 text-center font-medium">WPU1UC20A</td>
+                                    <td class="p-4">
+                                        <a href="#" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Co-creation
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">I</td>
+                                </tr>
+
+                                <!-- Row 8 -->
+                                <tr tabindex="-1" id="WPU1UC07A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">8</td>
+                                    <td class="p-4 text-center font-medium">WPU1UC07A</td>
+                                    <td class="p-4">
+                                        <a href="#" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Financial Literacy
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">1</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">M</td>
+                                </tr>
+
+                                <!-- Row 9 -->
+                                <tr tabindex="-1" id="WPU1UC08A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">9</td>
+                                    <td class="p-4 text-center font-medium">WPU1UC08A</td>
+                                    <td class="p-4">
+                                        <a href="#" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Indian Knowledge System
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">2</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">2</td>
+                                    <td class="p-4 text-center">M</td>
+                                </tr>
+
+                                <!-- Row 10 -->
+                                <tr tabindex="-1" id="PCE1UC01A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">10</td>
+                                    <td class="p-4 text-center font-medium">PCE1UC01A</td>
+                                    <td class="p-4">
+                                        <a href="#" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Foundation of Peace
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">2</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">2</td>
+                                    <td class="p-4 text-center">TT1</td>
+                                </tr>
+
+                                <!-- Row 11 -->
+                                <tr tabindex="-1" id="YOGIUC02A" class="scroll-mt-24 transition-all duration-1000 outline-none hover:bg-cream transition-colors duration-200 border-b border-gray-100">
+                                    <td class="p-4 text-center">11</td>
+                                    <td class="p-4 text-center font-medium">YOGIUC02A</td>
+                                    <td class="p-4">
+                                        <a href="Z:\dnyansetu\Syllabus Files\UG\BBA\23-27\First Year\Sem - II\Yoga - II.pdf" class="relative inline-block font-semibold text-uni-red transition-colors duration-300 hover:text-warm-gold group/link select-none">
+                                            Yoga - II
+                                            <span class="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-warm-gold transition-all duration-300 group-hover/link:w-full"></span>
+                                        </a>
+                                    </td>
+                                    <td class="p-4 text-center"><span class="px-2 py-1 bg-gray-100 rounded text-xs">UC</span></td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">2</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center font-bold">1</td>
+                                    <td class="p-4 text-center">PJ</td>
+                                </tr>
+
+                                <!-- Total Row (Footer) -->
+                                <tr class="bg-gray-50 border-t-2 border-gray-200 font-bold text-gray-900">
+                                    <td colspan="4" class="p-4 text-right text-uni-red uppercase tracking-wider text-xs">Semester Total</td>
+                                    <td class="p-4 text-center">19</td>
+                                    <td class="p-4 text-center">0</td>
+                                    <td class="p-4 text-center">6</td>
+                                    <td class="p-4 text-center">3</td>
+                                    <td class="p-4 text-center">23</td>
+                                    <td class="p-4 text-center"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Summary Text Information -->
+                <div class="mt-4 flex flex-col gap-2 text-sm font-bold text-gray-700">
+                    <p>Weekly Teaching Hours: <span class="relative z-10">28</span></p>
+                    <p>Total Credits: <span class="relative z-10">23</span></p>
+                </div>
+
+                <!-- Sophisticated Section Divider -->
+                <div class="relative py-12 flex items-center justify-center">
+                    <!-- Subtle Line -->
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t border-uni-red/10 shadow-sm"></div>
+                    </div>
+
+                    <!-- Centered Badge -->
+                    <div class="relative flex justify-center">
+                        <span class="bg-white px-4 py-1.5 text-xs font-bold text-gray-500 uppercase tracking-widest rounded-full border border-gray-100 shadow-sm flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-warm-gold"></span>
+                            Next Semester
+                            <span class="w-1.5 h-1.5 rounded-full bg-warm-gold"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Updated with Branding) -->
+    <footer class="bg-uni-red text-white py-12 relative overflow-hidden">
+        <!-- Background Pattern (Optional Touch) -->
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col items-center gap-8">
+
+                <!-- Branding Section -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <!-- Text Branding -->
+                    <div class="flex flex-col items-center md:items-end text-center md:text-right">
+                        <span
+                            class="font-devanagari text-4xl font-bold leading-tight mb-1 tracking-wide text-white drop-shadow-sm">ज्ञानसेतु</span>
+                        <span class="font-sans text-xs font-bold uppercase tracking-[0.25em] text-warm-gold/90">School
+                            of Business</span>
+                    </div>
+
+                    <!-- Vertical Divider (Desktop) -->
+                    <div class="hidden md:block w-px h-12 bg-white/20"></div>
+
+                    <!-- Logo -->
+                    <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm border border-white/10 shadow-lg">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/87/MIT_World_Peace_University_Logo.png/220px-MIT_World_Peace_University_Logo.png"
+                            class="h-16 w-auto brightness-0 invert drop-shadow-lg" alt="MIT-WPU Logo">
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="w-full max-w-2xl border-t border-white/10 pt-6 mt-2 text-center">
+                    <p class="text-xs opacity-60 font-medium tracking-widest uppercase">&copy; 2026 MIT World Peace
+                        University <span class="mx-2 text-warm-gold">•</span> Education for Peace</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- Shared Logic --- 
+        // 1. Accordion
+        function toggleAccordion(trigger) {
+            const content = trigger.nextElementSibling;
+            const icon = trigger.querySelector('.transform');
+
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                content.style.opacity = '0';
+                icon.classList.remove('rotate-180');
+                trigger.classList.remove('active-accordion'); // Optional: for styling active state
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.style.opacity = '1';
+                icon.classList.add('rotate-180');
+                trigger.classList.add('active-accordion');
+            }
+        }
+
+        // 2. Sticky Header & Progress
+        const header = document.getElementById("main-header");
+        const headerLogo = document.getElementById("header-logo");
+        const progressBar = document.getElementById("progressBar");
+        const heroBanner = document.querySelector(".hero-banner"); // Grab hero for potential effects
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+            // Progress Bar
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = `${scrollPercent}%`;
+
+            // Sticky Header
+            if (scrollTop > 20) {
+                header.classList.add("bg-white/90", "backdrop-blur-md", "shadow-sm", "py-2");
+                header.classList.remove("py-6", "border-transparent");
+                headerLogo.classList.replace("h-14", "h-10");
+            } else {
+                header.classList.remove("bg-white/90", "backdrop-blur-md", "shadow-sm", "py-2");
+                header.classList.add("py-6", "border-transparent");
+                headerLogo.classList.replace("h-10", "h-14");
+            }
+
+            // Hero Parallax/Fade Effect (Subtle)
+            if (heroBanner) {
+                heroBanner.style.opacity = 1 - (scrollTop / 600);
+                heroBanner.style.transform = `translateY(${scrollTop * 0.2}px)`;
+            }
+        });    </script>
+<script src="search.js"></script>
+</body>
+
+</html>
